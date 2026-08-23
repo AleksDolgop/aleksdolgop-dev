@@ -5,6 +5,7 @@
 const KEY = 'adl-lang';
 
 const strings = document.querySelectorAll('[data-en]');
+const localizedLinks = document.querySelectorAll('[data-href-en]');
 const blocks = document.querySelectorAll('[data-lang-block]');
 const buttons = document.querySelectorAll('.lang button');
 
@@ -70,6 +71,13 @@ function applyLang(lang) {
   for (const el of strings) {
     const value = el.dataset[lang];
     if (value != null) el.textContent = value;
+  }
+
+  // ссылки, у которых своя версия на каждый язык: канал в Telegram
+  const hrefKey = lang === 'ru' ? 'hrefRu' : 'hrefEn';
+  for (const el of localizedLinks) {
+    const url = el.dataset[hrefKey];
+    if (url) el.href = url;
   }
 
   for (const el of blocks) el.hidden = el.dataset.langBlock !== lang;
