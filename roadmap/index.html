@@ -160,10 +160,32 @@
       </ol>
     </section>
 
-    <section class="series reveal">
+    <section class="series">
       <h2>After that</h2>
-      <p class="note">Techniques from other systems: exchanges, social networks, payment gateways.</p>
-      <p class="note">Hybrid fan-out and the question of where to draw the line between a regular author and a popular one. The check-then-insert race and three ways to kill it. Counters you can't count exactly, and how to explain that to your product manager. Rate limits measured in weights instead of request counts. Request signing with a validity window. Absolute values instead of deltas.</p>
+      <p class="note">Techniques from other systems. More numbers here, since a lot of companies publish their measurements.</p>
+      <ol class="timeline">
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Discord leaving Cassandra</h3>
+          <p>Migrating trillions of messages without downtime. From 177 nodes to 72, read latency down from 40–125ms to 15. The interesting part is the reason: they didn't switch because they found a better database, but because garbage collection pauses made tail latency impossible to control.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Shopify and cells</h3>
+          <p>284 million requests per minute at Black Friday peak. Shops live in isolated cells with their own databases and servers, and a shop has no idea other shops exist. Isolation pushed into infrastructure rather than code.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>LMAX and the ring buffer</h3>
+          <p>Six million operations per second on a single thread. What won wasn't a smarter queue but dropping the queue abstraction entirely. We'll also talk about mechanical sympathy and why sometimes you need to know how the CPU cache works.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Uber and hexagons</h3>
+          <p>Why they picked a hexagonal grid for the map instead of the usual squares. The answer is elegant: every neighbour of a hexagon is the same distance away, which isn't true for squares, and that difference accumulates into real error when you analyse movement.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Figma and collaborative editing</h3>
+          <p>They looked at the two standard approaches and rejected both. We'll cover why, and what they built instead.</p>
+        </li>
+      </ol>
+      <p class="note">Plus the more down-to-earth stuff: hybrid fan-out and where to draw the line between a regular author and a popular one, the check-then-insert race and three ways to kill it, counters you can't count exactly, rate limits measured in weights, request signing with a validity window.</p>
     </section>
 
     <section class="series reveal">
@@ -235,10 +257,32 @@
       </ol>
     </section>
 
-    <section class="series reveal">
+    <section class="series">
       <h2>Дальше</h2>
-      <p class="note">Приёмы из других систем: биржи, соцсети, платёжные шлюзы.</p>
-      <p class="note">Гибридный fan-out и вопрос, где провести границу между обычным автором и популярным. Гонка «проверил, потом вставил» и три способа её убрать. Счётчики, которые невозможно посчитать точно, и как объяснить это продакту. Лимиты, которые считаются в весах, а не в запросах. Подпись запроса с окном валидности. Абсолютные значения вместо дельт.</p>
+      <p class="note">Приёмы из других систем. Тут будет больше цифр, потому что многие компании публикуют измерения.</p>
+      <ol class="timeline">
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Discord и уход с Cassandra</h3>
+          <p>Разбор миграции триллионов сообщений без остановки сервиса. С 177 узлов до 72, задержка чтения упала со 40–125 мс до 15. Интересна причина: ушли не потому что нашли базу получше, а потому что паузы сборщика мусора не давали держать хвостовые задержки.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Shopify и ячейки</h3>
+          <p>284 миллиона запросов в минуту на пике Чёрной пятницы. Магазины разложены по изолированным ячейкам со своими базами и серверами, и магазин вообще не знает, что существуют другие. Изоляция вынесена в инфраструктуру, а не в код.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>LMAX и кольцевой буфер</h3>
+          <p>Шесть миллионов операций в секунду на одном потоке. Победила не более умная очередь, а отказ от очереди как таковой. Заодно поговорим, что такое механическая симпатия и почему иногда надо знать, как устроен кеш процессора.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Uber и шестиугольники</h3>
+          <p>Почему для карты выбрали гексагональную сетку, а не привычные квадраты. Ответ красивый: у шестиугольника все соседи на одинаковом расстоянии, у квадрата нет, и эта разница накапливается в ошибку при анализе перемещений.</p>
+        </li>
+        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
+          <h3>Figma и совместное редактирование</h3>
+          <p>Они посмотрели на два общепринятых подхода и отказались от обоих. Разберём почему и что сделали вместо.</p>
+        </li>
+      </ol>
+      <p class="note">Плюс более приземлённое: гибридный fan-out и где провести границу между обычным автором и популярным, гонка «проверил, потом вставил» и три способа её убрать, счётчики которые невозможно посчитать точно, лимиты в весах вместо запросов, подпись запроса с окном валидности.</p>
     </section>
 
     <section class="series reveal">
