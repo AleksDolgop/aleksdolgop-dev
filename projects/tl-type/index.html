@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e15">
+  <title>tl-type — Александр Долгополов</title>
+  <meta name="description" content="Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.">
+  <link rel="canonical" href="https://aleksdolgop.dev/projects/tl-type/">
+  <link rel="alternate" hreflang="ru" href="https://aleksdolgop.dev/projects/tl-type/">
+  <link rel="alternate" hreflang="en" href="https://aleksdolgop.dev/en/projects/tl-type/">
+  <link rel="alternate" hreflang="x-default" href="https://aleksdolgop.dev/projects/tl-type/">
+  <meta property="og:title" content="tl-type — Александр Долгополов">
+  <meta property="og:description" content="Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.">
+  <meta property="og:image" content="https://aleksdolgop.dev/assets/og/ru-projects-tl-type.png">
+  <meta property="og:image:alt" content="tl-type — Александр Долгополов">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleksdolgop.dev/projects/tl-type/">
+  <meta property="og:site_name" content="aleksdolgop.dev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:title" content="tl-type — Александр Долгополов">
+  <meta name="twitter:description" content="Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.">
+  <meta name="twitter:image" content="https://aleksdolgop.dev/assets/og/ru-projects-tl-type.png">
+  <meta name="twitter:image:alt" content="tl-type — Александр Долгополов">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aleksdolgop.dev/#website","@type":"WebSite","name":"aleksdolgop.dev","url":"https://aleksdolgop.dev/","inLanguage":["ru","en"],"author":{"@id":"https://aleksdolgop.dev/#person"}},{"@id":"https://aleksdolgop.dev/#person","@type":"Person","name":"Aleksandr Dolgopolov","alternateName":["Александр Долгополов","AleksDolgop"],"url":"https://aleksdolgop.dev/","jobTitle":"Backend Engineer","sameAs":["https://github.com/AleksDolgop","https://t.me/aleksdolgop","https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg","https://habr.com/ru/users/AleksDolgop/","https://dev.to/aleksdolgop"]},{"@type":"WebPage","@id":"https://aleksdolgop.dev/projects/tl-type/","name":"tl-type — Александр Долгополов","url":"https://aleksdolgop.dev/projects/tl-type/","description":"Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.","inLanguage":"ru","isPartOf":{"@id":"https://aleksdolgop.dev/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aleksdolgop.dev/"},{"@type":"ListItem","position":2,"name":"Проекты","item":"https://aleksdolgop.dev/projects/"},{"@type":"ListItem","position":3,"name":"tl-type","item":"https://aleksdolgop.dev/projects/tl-type/"}]},"mainEntity":{"@type":"SoftwareSourceCode","name":"tl-type","author":{"@id":"https://aleksdolgop.dev/#person"},"codeRepository":"https://github.com/AleksDolgop/tl-type","description":"Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.","license":"MIT","targetProduct":{"@type":"SoftwareApplication","name":"tl-type","applicationCategory":"DeveloperApplication","applicationSuite":"Visual Studio Code","url":"https://marketplace.visualstudio.com/items?itemName=aleksdolgop.tl-type"}}}]}</script>
+  <link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/logo.png" sizes="800x800">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/menu.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .7 2 0l8-6"/></symbol>
+  <symbol id="mark" viewBox="0 0 600 212">
+    <path fill="#59a6ff" d="M0 107 30 74H62L32 107 62 140H30ZM600 107 570 74H538L568 107 538 140H570Z"/>
+    <path fill="#e9eff7" fill-rule="evenodd" d="M85 211 161 1H221L297 211H239L226 172H155L142 211ZM168 132H213L191 66ZM314 1H394C547 1 547 211 394 211H314ZM368 48V164H390C472 164 472 48 390 48Z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#content">К содержанию</a>
+<header><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Александр Долгополов — Главная"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav class="desktop"><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/">План статей</a><a href="/#contact">Контакты</a></nav>
+  <div class="tools">
+    <a class="git" href="https://github.com/AleksDolgop" aria-label="GitHub · AleksDolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <div class="languages"><span aria-current="page">RU</span><a hreflang="en" lang="en" href="/en/projects/tl-type/">EN</a></div>
+    <details>
+      <summary aria-label="Меню"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></summary>
+      <nav><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/">План статей</a><a href="/#contact">Контакты</a></nav>
+    </details>
+  </div>
+</div></header>
+<main id="content" class="wrap">
+  <nav class="crumbs" aria-label="Путь по сайту"><a href="/">Главная</a><a href="/projects/">Проекты</a><span aria-current="page">tl-type</span></nav>
+  <article class="case">
+  <div class="intro code">
+    <div class="role"><svg class="icon glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="m10 8-8 8 8 8M22 8l8 8-8 8M19 4l-6 24"/></svg>
+ Расширение</div>
+    <h1>tl-type</h1>
+    <p>Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.</p>
+    <div class="actions"><a class="button primary" href="https://github.com/AleksDolgop/tl-type">Исходный код <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a class="button" href="https://marketplace.visualstudio.com/items?itemName=aleksdolgop.tl-type">Открыть проект <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+  </div>
+  <div class="columns">
+    <div class="prose"><section><h2>Задача</h2><p>В схеме Telegram имя конструктора, его идентификатор, параметры и тип результата часто занимают одну строку. В длинном файле сложно быстро найти нужное объявление.</p></section><section><h2>Как это работает</h2><p>Расширение связывает файлы .tl с грамматикой TextMate. Она выделяет части объявления, границы разделов и комментарии. Цвета задаёт выбранная тема VS Code.</p></section><section><h2>Пример</h2><pre><code>---types---
+boolFalse#bc799737 = Bool;
+boolTrue#997275b5 = Bool;</code></pre><p>У двух конструкторов разные имена и числовые идентификаторы после #. Справа от знака равенства виден общий тип Bool.</p></section><section><h2>Ограничения</h2><p>Грамматика отвечает за подсветку синтаксиса. Она не проверяет корректность ссылок на типы и не генерирует код по схеме.</p></section></div>
+    <dl class="facts"><div><dt>Моя роль</dt><dd>Автор</dd></div><div><dt>Статус</dt><dd>Open Source</dd></div><div><dt>Технологии</dt><dd>VS Code · TextMate · JSON</dd></div><div><dt>Версия</dt><dd>0.1.1</dd></div><div><dt>Лицензия</dt><dd>MIT</dd></div><div><dt>Обновлено</dt><dd>2020-12-13</dd></div></dl>
+  </div>
+</article>
+<section class="section split" id="contact">
+    <div id="links"><h2 id="links-h">Связаться со мной</h2><p>По вопросам сотрудничества, проектов и публикаций пишите на почту или в личный Telegram.</p></div>
+    <div class="direct">
+      <!--email_off--><a href="mailto:me@aleksdolgop.dev"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>me@aleksdolgop.dev</a><!--/email_off-->
+      <a href="https://t.me/aleksdolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Личный Telegram</a>
+    </div>
+  </section>
+
+</main>
+<footer class="wrap">
+  <span>© 2026 AleksDolgop</span>
+  <div class="social">
+    <a href="https://github.com/AleksDolgop">GitHub</a>
+    <a href="https://t.me/aleksdolgop_ru">Telegram-канал</a>
+    <a href="https://habr.com/ru/users/AleksDolgop/">Хабр</a>
+    <a href="https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg">YouTube</a>
+  </div>
+  <a class="link" href="#top">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
+</body>
+</html>

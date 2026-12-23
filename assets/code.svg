@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="312" viewBox="0 0 760 312">
+  <g font-family="monospace" font-size="12" fill="#45678f">
+    <text x="12" y="16">const dedupe = new PromisesDeduplicate()</text>
+    <text x="48" y="50">await dedupe.handle('rates', fetchRates)</text>
+    <text x="358" y="88">SELECT balance FROM wallets WHERE user_id = $1</text>
+    <text x="16" y="120">async function processPayment(event) {</text>
+    <text x="44" y="154">await ledger.append(event)</text>
+    <text x="8" y="188">}</text>
+    <text x="410" y="194">ON CONFLICT (idempotency_key) DO NOTHING</text>
+    <text x="98" y="236">const events = await queue.read()</text>
+    <text x="2" y="274">for (const event of events) { ... }</text>
+    <text x="500" y="270">return transaction.id</text>
+  </g>
+</svg>

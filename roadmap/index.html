@@ -1,331 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's coming — Aleksandr Dolgopolov</title>
-<meta name="description" content="The posts I'm planning: techniques I picked up from large systems, assembled reference modules and an open MTProto implementation.">
-<link rel="canonical" href="https://aleksdolgop.dev/roadmap/">
-<meta name="theme-color" content="#0b0f16">
-<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://aleksdolgop.dev/roadmap/">
-<meta property="og:site_name" content="aleksdolgop.dev">
-<meta property="og:title" content="What's coming — Aleksandr Dolgopolov">
-<meta property="og:description" content="The posts I'm planning: techniques from large systems, reference modules, an open MTProto implementation.">
-<meta property="og:image" content="https://aleksdolgop.dev/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What's coming — Aleksandr Dolgopolov">
-<meta name="twitter:description" content="The posts I'm planning: techniques from large systems, reference modules, an open MTProto implementation.">
-<meta name="twitter:image" content="https://aleksdolgop.dev/assets/og.png">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/style.css">
-<script type="module" src="/assets/app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e15">
+  <title>Что будет в блоге — Александр Долгополов</title>
+  <meta name="description" content="План технических разборов Александра Долгополова. Синхронизация, идемпотентность, API, архитектура больших систем и открытые разработки.">
+  <link rel="canonical" href="https://aleksdolgop.dev/roadmap/">
+  <link rel="alternate" hreflang="ru" href="https://aleksdolgop.dev/roadmap/">
+  <link rel="alternate" hreflang="en" href="https://aleksdolgop.dev/en/roadmap/">
+  <link rel="alternate" hreflang="x-default" href="https://aleksdolgop.dev/roadmap/">
+  <meta property="og:title" content="Что будет в блоге — Александр Долгополов">
+  <meta property="og:description" content="План технических разборов Александра Долгополова. Синхронизация, идемпотентность, API, архитектура больших систем и открытые разработки.">
+  <meta property="og:image" content="https://aleksdolgop.dev/assets/og/ru-roadmap.png">
+  <meta property="og:image:alt" content="Что будет в блоге — Александр Долгополов">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleksdolgop.dev/roadmap/">
+  <meta property="og:site_name" content="aleksdolgop.dev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:title" content="Что будет в блоге — Александр Долгополов">
+  <meta name="twitter:description" content="План технических разборов Александра Долгополова. Синхронизация, идемпотентность, API, архитектура больших систем и открытые разработки.">
+  <meta name="twitter:image" content="https://aleksdolgop.dev/assets/og/ru-roadmap.png">
+  <meta name="twitter:image:alt" content="Что будет в блоге — Александр Долгополов">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aleksdolgop.dev/#website","@type":"WebSite","name":"aleksdolgop.dev","url":"https://aleksdolgop.dev/","inLanguage":["ru","en"],"author":{"@id":"https://aleksdolgop.dev/#person"}},{"@id":"https://aleksdolgop.dev/#person","@type":"Person","name":"Aleksandr Dolgopolov","alternateName":["Александр Долгополов","AleksDolgop"],"url":"https://aleksdolgop.dev/","jobTitle":"Backend Engineer","sameAs":["https://github.com/AleksDolgop","https://t.me/aleksdolgop","https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg","https://habr.com/ru/users/AleksDolgop/","https://dev.to/aleksdolgop"]},{"@type":"WebPage","@id":"https://aleksdolgop.dev/roadmap/","name":"Что будет в блоге — Александр Долгополов","url":"https://aleksdolgop.dev/roadmap/","description":"План технических разборов Александра Долгополова. Синхронизация, идемпотентность, API, архитектура больших систем и открытые разработки.","inLanguage":"ru","isPartOf":{"@id":"https://aleksdolgop.dev/#website"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aleksdolgop.dev/"},{"@type":"ListItem","position":2,"name":"Что будет в блоге","item":"https://aleksdolgop.dev/roadmap/"}]}}]}</script>
+  <link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/logo.png" sizes="800x800">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/menu.js"></script>
 </head>
-<body>
-<div class="progress" aria-hidden="true"></div>
-<div class="code-bg" aria-hidden="true"><pre>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-</pre></div>
-<div class="glow" aria-hidden="true"></div>
-<a class="skip" href="#plan" data-en="Skip to the list" data-ru="Перейти к списку">Skip to the list</a>
-
-<main class="wrap sheet">
-
-  <div class="topbar">
-    <a class="back" href="/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      <img src="/assets/logo.png" width="24" height="24" alt="">
-      <span>aleksdolgop.dev</span>
-    </a>
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .7 2 0l8-6"/></symbol>
+  <symbol id="mark" viewBox="0 0 600 212">
+    <path fill="#59a6ff" d="M0 107 30 74H62L32 107 62 140H30ZM600 107 570 74H538L568 107 538 140H570Z"/>
+    <path fill="#e9eff7" fill-rule="evenodd" d="M85 211 161 1H221L297 211H239L226 172H155L142 211ZM168 132H213L191 66ZM314 1H394C547 1 547 211 394 211H314ZM368 48V164H390C472 164 472 48 390 48Z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#content">К содержанию</a>
+<header><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Александр Долгополов — Главная"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav class="desktop"><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/" aria-current="page">План статей</a><a href="/#contact">Контакты</a></nav>
+  <div class="tools">
+    <a class="git" href="https://github.com/AleksDolgop" aria-label="GitHub · AleksDolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <div class="languages"><span aria-current="page">RU</span><a hreflang="en" lang="en" href="/en/roadmap/">EN</a></div>
+    <details>
+      <summary aria-label="Меню"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></summary>
+      <nav><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/" aria-current="page">План статей</a><a href="/#contact">Контакты</a></nav>
+    </details>
+  </div>
+</div></header>
+<main id="content" class="wrap">
+  <nav class="crumbs" aria-label="Путь по сайту"><a href="/">Главная</a><span aria-current="page">Что будет в блоге</span></nav>
+  <article>
+  <div class="intro"><h1>Что будет в блоге</h1><p>Я семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжные контуры, крипта, высокие нагрузки. За это время накопился список приёмов, которые я подсматривал у больших систем и потом применял у себя.</p></div>
+  <div class="columns">
+    <div class="prose"><span id="plan" class="legacy-anchor"></span><p>Про них и буду писать.</p><p>Каждый разбор строю одинаково. Сначала задача, потом решение, которое напишет любой нормальный разработчик. Дальше показываю, на каком объёме оно перестаёт работать, и что делать вместо. В конце всегда говорю, чем вы за это платите, потому что бесплатных приёмов не бывает.</p><p>К большинству разборов будет репозиторий. Можно запустить и посмотреть, как наивная реализация ломается под нагрузкой.</p><section id="first"><h2>Первые шесть статей</h2><p>Начинаю с приёмов, которые подсмотрел в Telegram. Причина в том, что там это работает на сотнях миллионов пользователей, а не в схеме из чьей-то презентации. Я пять лет писал серверную реализацию их протокола, так что знаю, где там на самом деле сложно.</p><ol class="timeline"><li><h3>Клиент отключился на сутки. Что ему прислать?</h3><p>Задачу решают все, кто делает мобильные приложения, дашборды и интеграции. Посмотрим на пять реализаций: Telegram, Binance, Bybit, VK, X. Все разные, и у каждой своя цена. Отдельно поговорим о том, почему дубли при восстановлении неизбежны в любой схеме.</p></li><li><h3>Идемпотентность. Чего не хватает эталону</h3><p>Схему Stripe знают все. Но она молчит о том, что делать, если ответ до вас так и не дошёл и уже не дойдёт. Операция могла пройти, а могла и нет. Разберём, как эту дыру закрывают.</p></li><li><h3>Каналы против чатов</h3><p>Почему рассылка миллиону подписчиков устроена совсем иначе, чем переписка двоих. Заодно разберёмся, почему на сообщение в канале можно дать ссылку, а на сообщение в личке нельзя.</p></li><li><h3>Залить один раз, отправить сто раз</h3><p>Про файлы. Загрузка отдельно от отправки, дедупликация, докачка. И красивый трюк: как раздавать контент через чужой CDN так, чтобы владелец CDN не мог его прочитать.</p></li><li><h3>API меняется, а клиенты старые</h3><p>Версионируется схема целиком, а не адреса методов. Так десятки версий клиентов живут одновременно годами, и никто не поддерживает три параллельных API.</p></li><li><h3>Пачки запросов и зависимости между ними</h3><p>Отправили десять запросов, третий зависит от первого. Сервер выполнит их в любом порядке. Есть способ сказать «этот после того», и в REST такого почти не встретишь.</p></li></ol></section><section id="more"><h2>Дальше</h2><p>Приёмы из других систем. Тут будет больше цифр, потому что многие компании публикуют измерения.</p><ol class="timeline"><li><h3>Discord и уход с Cassandra</h3><p>Разбор миграции триллионов сообщений без остановки сервиса. С 177 узлов до 72, задержка чтения упала со 40–125 мс до 15. Интересна причина: ушли не потому что нашли базу получше, а потому что паузы сборщика мусора не давали держать хвостовые задержки.</p></li><li><h3>Shopify и ячейки</h3><p>284 миллиона запросов в минуту на пике Чёрной пятницы. Магазины разложены по изолированным ячейкам со своими базами и серверами, и магазин вообще не знает, что существуют другие. Изоляция вынесена в инфраструктуру, а не в код.</p></li><li><h3>LMAX и кольцевой буфер</h3><p>Шесть миллионов операций в секунду на одном потоке. Победила не более умная очередь, а отказ от очереди как таковой. Заодно поговорим, что такое механическая симпатия и почему иногда надо знать, как устроен кеш процессора.</p></li><li><h3>Uber и шестиугольники</h3><p>Почему для карты выбрали гексагональную сетку, а не привычные квадраты. Ответ красивый: у шестиугольника все соседи на одинаковом расстоянии, у квадрата нет, и эта разница накапливается в ошибку при анализе перемещений.</p></li><li><h3>Figma и совместное редактирование</h3><p>Они посмотрели на два общепринятых подхода и отказались от обоих. Разберём почему и что сделали вместо.</p></li></ol><p>Плюс более приземлённое: гибридный fan-out и где провести границу между обычным автором и популярным, гонка «проверил, потом вставил» и три способа её убрать, счётчики которые невозможно посчитать точно, лимиты в весах вместо запросов, подпись запроса с окном валидности.</p></section><section id="modules"><h2>Собранные модули</h2><p>Не отдельные приёмы, а работающие штуки целиком. Выложу на GitHub, форкайте.</p><p>Файловый сервис. Лента постов. Чат. Платёжный модуль.</p><p>Сразу оговорюсь: это будут референсы, а не библиотеки. Я не смогу поддерживать их годами, и обещать этого не буду. Зато можно посмотреть, как оно устроено, и взять к себе.</p></section><section id="mtproto"><h2>Параллельно</h2><p>Пишу открытую реализацию MTProto. Телеграм выложил протокол и клиенты, но не сервер, и открытых серверов до сих пор нет.</p><p>Делаю по слоям: сначала генератор типов из схемы, потом криптография, транспорт, и в конце сам сервер. Показываю процесс в канале, код на GitHub.</p></section><section id="feedback"><h2>Порядок можно поменять</h2><p>Список не высечен в камне. Если какая-то тема нужна вам раньше, напишите в комментариях или в чат. Подниму.</p><p>И если разбираете похожую задачу прямо сейчас, а в разборе чего-то не хватает, тоже пишите. Дополню.</p></section></div>
+    <aside><h2>На этой странице</h2><a href="#first">Первые шесть статей</a><a href="#more">Дальше</a><a href="#modules">Собранные модули</a><a href="#mtproto">Параллельно</a><a href="#feedback">Порядок можно поменять</a></aside>
+  </div>
+</article>
+<section class="section split" id="contact">
+    <div id="links"><h2 id="links-h">Связаться со мной</h2><p>По вопросам сотрудничества, проектов и публикаций пишите на почту или в личный Telegram.</p></div>
+    <div class="direct">
+      <!--email_off--><a href="mailto:me@aleksdolgop.dev"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>me@aleksdolgop.dev</a><!--/email_off-->
+      <a href="https://t.me/aleksdolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Личный Telegram</a>
     </div>
-  </div>
-
-  <header class="page-head">
-    <h1 data-en="What's coming" data-ru="Что будет в блоге">What's coming</h1>
-
-    <div data-lang-block="en">
-      <p class="lead">I've spent seven years writing backends for systems where mistakes cost money. Payment flows, crypto, high load. Along the way I collected a list of techniques I first saw in large systems and later used in my own work.</p>
-      <p>That's what I'm going to write about.</p>
-      <p>Every breakdown follows the same shape. First the problem, then the solution any decent developer would write. Then I show at what scale it stops working and what to do instead. I always end with what the technique costs you, because none of them are free.</p>
-      <p>Most breakdowns come with a repository. You can run it and watch the naive version fall apart under load.</p>
-    </div>
-
-    <div data-lang-block="ru" hidden>
-      <p class="lead">Я семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжные контуры, крипта, высокие нагрузки. За это время накопился список приёмов, которые я подсматривал у больших систем и потом применял у себя.</p>
-      <p>Про них и буду писать.</p>
-      <p>Каждый разбор строю одинаково. Сначала задача, потом решение, которое напишет любой нормальный разработчик. Дальше показываю, на каком объёме оно перестаёт работать, и что делать вместо. В конце всегда говорю, чем вы за это платите, потому что бесплатных приёмов не бывает.</p>
-      <p>К большинству разборов будет репозиторий. Можно запустить и посмотреть, как наивная реализация ломается под нагрузкой.</p>
-    </div>
-  </header>
-
-  <div id="plan">
-
-  <!-- ─────────────────────────  EN  ───────────────────────── -->
-  <div data-lang-block="en">
-
-    <section class="series">
-      <h2>The first six posts</h2>
-      <p class="note">I'm starting with techniques I picked up from Telegram. The reason is simple: there they run for hundreds of millions of users, not in a diagram from someone's slide deck. I spent five years writing a server-side implementation of their protocol, so I know where the hard parts actually are.</p>
-      <ol class="timeline">
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Your client was offline for a day. Now what?</h3>
-          <p>Everyone building mobile apps, dashboards or integrations runs into this. We'll look at five implementations: Telegram, Binance, Bybit, VK, X. All different, each with its own price. And we'll talk about why duplicates during recovery are unavoidable no matter which one you pick.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Idempotency: what the reference model leaves out</h3>
-          <p>Everyone knows how Stripe does it. But it says nothing about what happens when the response never reaches you and never will. The operation may have gone through, or not. Let's see how that gap gets closed.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Channels vs. chats</h3>
-          <p>Why broadcasting to a million subscribers is built completely differently from a conversation between two people. Plus why you can link to a message in a channel but not to one in a private chat.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Upload once, send a hundred times</h3>
-          <p>About files. Uploading separated from sending, deduplication, resumable transfers. And a neat trick: serving content through someone else's CDN so the CDN operator can't read it.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>The API changes, the clients don't</h3>
-          <p>The whole schema gets versioned, not the endpoint paths. That's how dozens of client versions coexist for years without anyone maintaining three parallel APIs.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Request batches and dependencies between them</h3>
-          <p>You send ten requests, the third depends on the first. The server will run them in whatever order it likes. There's a way to say “this one after that one”, and you rarely see it in REST.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="series">
-      <h2>After that</h2>
-      <p class="note">Techniques from other systems. More numbers here, since a lot of companies publish their measurements.</p>
-      <ol class="timeline">
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Discord leaving Cassandra</h3>
-          <p>Migrating trillions of messages without downtime. From 177 nodes to 72, read latency down from 40–125ms to 15. The interesting part is the reason: they didn't switch because they found a better database, but because garbage collection pauses made tail latency impossible to control.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Shopify and cells</h3>
-          <p>284 million requests per minute at Black Friday peak. Shops live in isolated cells with their own databases and servers, and a shop has no idea other shops exist. Isolation pushed into infrastructure rather than code.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>LMAX and the ring buffer</h3>
-          <p>Six million operations per second on a single thread. What won wasn't a smarter queue but dropping the queue abstraction entirely. We'll also talk about mechanical sympathy and why sometimes you need to know how the CPU cache works.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Uber and hexagons</h3>
-          <p>Why they picked a hexagonal grid for the map instead of the usual squares. The answer is elegant: every neighbour of a hexagon is the same distance away, which isn't true for squares, and that difference accumulates into real error when you analyse movement.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Figma and collaborative editing</h3>
-          <p>They looked at the two standard approaches and rejected both. We'll cover why, and what they built instead.</p>
-        </li>
-      </ol>
-      <p class="note">Plus the more down-to-earth stuff: hybrid fan-out and where to draw the line between a regular author and a popular one, the check-then-insert race and three ways to kill it, counters you can't count exactly, rate limits measured in weights, request signing with a validity window.</p>
-    </section>
-
-    <section class="series reveal">
-      <h2>Assembled modules</h2>
-      <p class="note">Not isolated techniques but working pieces in full. I'll put them on GitHub, feel free to fork.</p>
-      <p class="note">File service. Post feed. Chat. Payment module.</p>
-      <p class="note">One caveat: these will be references, not libraries. I can't maintain them for years and won't pretend otherwise. But you can see how they're built and take what you need.</p>
-    </section>
-
-    <section class="series reveal">
-      <h2>In parallel</h2>
-      <p class="note">I'm writing an open MTProto implementation. Telegram published the protocol and the clients but not the server, and there still isn't an open one.</p>
-      <p class="note">Doing it layer by layer: schema codegen first, then crypto, transport, and the server itself. Progress goes in the channel, code on GitHub.</p>
-    </section>
-
-    <section class="callout reveal">
-      <h2>The order isn't fixed</h2>
-      <p>Nothing here is set in stone. If you need a specific topic sooner, say so in the comments or in the chat. I'll move it up.</p>
-      <p>And if you're working on something similar right now and a breakdown is missing a piece, tell me. I'll add it.</p>
-      <div class="chips">
-        <a class="chip" href="https://t.me/aleksdolgop_en" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Telegram
-        </a>
-        <a class="chip" href="https://github.com/AleksDolgop" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <a class="chip" href="mailto:me@aleksdolgop.dev">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 7.4 5.3a2 2 0 0 0 2.2 0L20.5 7"/></svg>
-          me@aleksdolgop.dev
-        </a>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- ─────────────────────────  RU  ───────────────────────── -->
-  <div data-lang-block="ru" hidden>
-
-    <section class="series">
-      <h2>Первые шесть статей</h2>
-      <p class="note">Начинаю с приёмов, которые подсмотрел в Telegram. Причина в том, что там это работает на сотнях миллионов пользователей, а не в схеме из чьей-то презентации. Я пять лет писал серверную реализацию их протокола, так что знаю, где там на самом деле сложно.</p>
-      <ol class="timeline">
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Клиент отключился на сутки. Что ему прислать?</h3>
-          <p>Задачу решают все, кто делает мобильные приложения, дашборды и интеграции. Посмотрим на пять реализаций: Telegram, Binance, Bybit, VK, X. Все разные, и у каждой своя цена. Отдельно поговорим о том, почему дубли при восстановлении неизбежны в любой схеме.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Идемпотентность. Чего не хватает эталону</h3>
-          <p>Схему Stripe знают все. Но она молчит о том, что делать, если ответ до вас так и не дошёл и уже не дойдёт. Операция могла пройти, а могла и нет. Разберём, как эту дыру закрывают.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Каналы против чатов</h3>
-          <p>Почему рассылка миллиону подписчиков устроена совсем иначе, чем переписка двоих. Заодно разберёмся, почему на сообщение в канале можно дать ссылку, а на сообщение в личке нельзя.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Залить один раз, отправить сто раз</h3>
-          <p>Про файлы. Загрузка отдельно от отправки, дедупликация, докачка. И красивый трюк: как раздавать контент через чужой CDN так, чтобы владелец CDN не мог его прочитать.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>API меняется, а клиенты старые</h3>
-          <p>Версионируется схема целиком, а не адреса методов. Так десятки версий клиентов живут одновременно годами, и никто не поддерживает три параллельных API.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Пачки запросов и зависимости между ними</h3>
-          <p>Отправили десять запросов, третий зависит от первого. Сервер выполнит их в любом порядке. Есть способ сказать «этот после того», и в REST такого почти не встретишь.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="series">
-      <h2>Дальше</h2>
-      <p class="note">Приёмы из других систем. Тут будет больше цифр, потому что многие компании публикуют измерения.</p>
-      <ol class="timeline">
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Discord и уход с Cassandra</h3>
-          <p>Разбор миграции триллионов сообщений без остановки сервиса. С 177 узлов до 72, задержка чтения упала со 40–125 мс до 15. Интересна причина: ушли не потому что нашли базу получше, а потому что паузы сборщика мусора не давали держать хвостовые задержки.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Shopify и ячейки</h3>
-          <p>284 миллиона запросов в минуту на пике Чёрной пятницы. Магазины разложены по изолированным ячейкам со своими базами и серверами, и магазин вообще не знает, что существуют другие. Изоляция вынесена в инфраструктуру, а не в код.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>LMAX и кольцевой буфер</h3>
-          <p>Шесть миллионов операций в секунду на одном потоке. Победила не более умная очередь, а отказ от очереди как таковой. Заодно поговорим, что такое механическая симпатия и почему иногда надо знать, как устроен кеш процессора.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Uber и шестиугольники</h3>
-          <p>Почему для карты выбрали гексагональную сетку, а не привычные квадраты. Ответ красивый: у шестиугольника все соседи на одинаковом расстоянии, у квадрата нет, и эта разница накапливается в ошибку при анализе перемещений.</p>
-        </li>
-        <li class="tl-item reveal"><span class="dot" aria-hidden="true"></span>
-          <h3>Figma и совместное редактирование</h3>
-          <p>Они посмотрели на два общепринятых подхода и отказались от обоих. Разберём почему и что сделали вместо.</p>
-        </li>
-      </ol>
-      <p class="note">Плюс более приземлённое: гибридный fan-out и где провести границу между обычным автором и популярным, гонка «проверил, потом вставил» и три способа её убрать, счётчики которые невозможно посчитать точно, лимиты в весах вместо запросов, подпись запроса с окном валидности.</p>
-    </section>
-
-    <section class="series reveal">
-      <h2>Собранные модули</h2>
-      <p class="note">Не отдельные приёмы, а работающие штуки целиком. Выложу на GitHub, форкайте.</p>
-      <p class="note">Файловый сервис. Лента постов. Чат. Платёжный модуль.</p>
-      <p class="note">Сразу оговорюсь: это будут референсы, а не библиотеки. Я не смогу поддерживать их годами, и обещать этого не буду. Зато можно посмотреть, как оно устроено, и взять к себе.</p>
-    </section>
-
-    <section class="series reveal">
-      <h2>Параллельно</h2>
-      <p class="note">Пишу открытую реализацию MTProto. Телеграм выложил протокол и клиенты, но не сервер, и открытых серверов до сих пор нет.</p>
-      <p class="note">Делаю по слоям: сначала генератор типов из схемы, потом криптография, транспорт, и в конце сам сервер. Показываю процесс в канале, код на GitHub.</p>
-    </section>
-
-    <section class="callout reveal">
-      <h2>Порядок можно поменять</h2>
-      <p>Список не высечен в камне. Если какая-то тема нужна вам раньше, напишите в комментариях или в чат. Подниму.</p>
-      <p>И если разбираете похожую задачу прямо сейчас, а в разборе чего-то не хватает, тоже пишите. Дополню.</p>
-      <div class="chips">
-        <a class="chip" href="https://t.me/aleksdolgop_ru" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Telegram
-        </a>
-        <a class="chip" href="https://github.com/AleksDolgop" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <a class="chip" href="mailto:me@aleksdolgop.dev">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 7.4 5.3a2 2 0 0 0 2.2 0L20.5 7"/></svg>
-          me@aleksdolgop.dev
-        </a>
-      </div>
-    </section>
-
-  </div>
-  </div>
-
-  <footer>
-    <a href="/" data-en="← Back home" data-ru="← На главную">← Back home</a>
-    <span>© 2026 · aleksdolgop.dev</span>
-  </footer>
+  </section>
 
 </main>
+<footer class="wrap">
+  <span>© 2026 AleksDolgop</span>
+  <div class="social">
+    <a href="https://github.com/AleksDolgop">GitHub</a>
+    <a href="https://t.me/aleksdolgop_ru">Telegram-канал</a>
+    <a href="https://habr.com/ru/users/AleksDolgop/">Хабр</a>
+    <a href="https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg">YouTube</a>
+  </div>
+  <a class="link" href="#top">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
 </body>
 </html>

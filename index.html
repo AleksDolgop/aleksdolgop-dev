@@ -1,249 +1,136 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aleksandr Dolgopolov — Backend engineer</title>
-<meta name="description" content="Backend engineer, high-load and payment systems. TypeScript, Node.js, PostgreSQL, Kafka. GitHub, Telegram, Habr, dev.to, YouTube.">
-<link rel="canonical" href="https://aleksdolgop.dev/">
-<meta name="theme-color" content="#0b0f16">
-<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://aleksdolgop.dev/">
-<meta property="og:site_name" content="aleksdolgop.dev">
-<meta property="og:title" content="Aleksandr Dolgopolov — Backend engineer">
-<meta property="og:description" content="High-load &amp; payment systems. TypeScript · Node.js · PostgreSQL · Kafka">
-<meta property="og:image" content="https://aleksdolgop.dev/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aleksandr Dolgopolov — Backend engineer">
-<meta name="twitter:description" content="High-load &amp; payment systems. TypeScript · Node.js · PostgreSQL · Kafka">
-<meta name="twitter:image" content="https://aleksdolgop.dev/assets/og.png">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/style.css">
-<script type="module" src="/assets/app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e15">
+  <title>Александр Долгополов — Backend-разработчик · FinTech</title>
+  <meta name="description" content="Семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжная инфраструктура, распределённые системы и мои открытые проекты.">
+  <link rel="canonical" href="https://aleksdolgop.dev/">
+  <link rel="alternate" hreflang="ru" href="https://aleksdolgop.dev/">
+  <link rel="alternate" hreflang="en" href="https://aleksdolgop.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://aleksdolgop.dev/">
+  <meta property="og:title" content="Александр Долгополов — Backend-разработчик · FinTech">
+  <meta property="og:description" content="Семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжная инфраструктура, распределённые системы и мои открытые проекты.">
+  <meta property="og:image" content="https://aleksdolgop.dev/assets/og/ru-home.png">
+  <meta property="og:image:alt" content="Александр Долгополов — Backend-разработчик · FinTech">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleksdolgop.dev/">
+  <meta property="og:site_name" content="aleksdolgop.dev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:title" content="Александр Долгополов — Backend-разработчик · FinTech">
+  <meta name="twitter:description" content="Семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжная инфраструктура, распределённые системы и мои открытые проекты.">
+  <meta name="twitter:image" content="https://aleksdolgop.dev/assets/og/ru-home.png">
+  <meta name="twitter:image:alt" content="Александр Долгополов — Backend-разработчик · FinTech">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aleksdolgop.dev/#website","@type":"WebSite","name":"aleksdolgop.dev","url":"https://aleksdolgop.dev/","inLanguage":["ru","en"],"author":{"@id":"https://aleksdolgop.dev/#person"}},{"@id":"https://aleksdolgop.dev/#person","@type":"Person","name":"Aleksandr Dolgopolov","alternateName":["Александр Долгополов","AleksDolgop"],"url":"https://aleksdolgop.dev/","jobTitle":"Backend Engineer","sameAs":["https://github.com/AleksDolgop","https://t.me/aleksdolgop","https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg","https://habr.com/ru/users/AleksDolgop/","https://dev.to/aleksdolgop"]},{"@type":"WebPage","@id":"https://aleksdolgop.dev/","name":"Александр Долгополов — Backend-разработчик · FinTech","url":"https://aleksdolgop.dev/","description":"Семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжная инфраструктура, распределённые системы и мои открытые проекты.","inLanguage":"ru","isPartOf":{"@id":"https://aleksdolgop.dev/#website"},"mainEntity":{"@id":"https://aleksdolgop.dev/#person"}}]}</script>
+  <link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/logo.png" sizes="800x800">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/menu.js"></script>
 </head>
-<body>
-<div class="code-bg" aria-hidden="true"><pre>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-<span>req_pq#60469778 nonce:int128 = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;</span>
-<span>    resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;</span>
-<span>        const dedupe = new PromisesDeduplicate();        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);</span>
-<span>await dedupe.handle('rates', () =&gt; fetchRates());        INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        req_pq#60469778 nonce:int128 = ResPQ;</span>
-<span>        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;        client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;</span>
-<span>SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;        await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        const dedupe = new PromisesDeduplicate();</span>
-<span>    msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;        req_pq#60469778 nonce:int128 = ResPQ;        await dedupe.handle('rates', () =&gt; fetchRates());</span>
-<span>            INSERT INTO ledger (...) ON CONFLICT (idempotency_key) DO NOTHING;        resPQ#05162463 nonce:int128 server_nonce:int128 pq:bytes = ResPQ;        auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long expires_at:int;</span>
-<span>client_DH_inner_data#6643b654 nonce:int128 = Client_DH_Inner_Data;        const dedupe = new PromisesDeduplicate();        SELECT balance FROM wallets WHERE user_id = $1 FOR UPDATE;</span>
-<span>    await mutex.handleAtomary(`wallet:${id}`, ttl, fn);        await dedupe.handle('rates', () =&gt; fetchRates());        msgs_ack#62d6b459 msg_ids:Vector&lt;long&gt; = MsgsAck;</span>
-</pre></div>
-<div class="glow" aria-hidden="true"></div>
-<a class="skip" href="#links" data-en="Skip to links" data-ru="Перейти к ссылкам">Skip to links</a>
-
-<main class="wrap narrow">
-
-  <div class="topbar">
-    <div class="lang" role="group" aria-label="Language / Язык">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-    </div>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .7 2 0l8-6"/></symbol>
+  <symbol id="mark" viewBox="0 0 600 212">
+    <path fill="#59a6ff" d="M0 107 30 74H62L32 107 62 140H30ZM600 107 570 74H538L568 107 538 140H570Z"/>
+    <path fill="#e9eff7" fill-rule="evenodd" d="M85 211 161 1H221L297 211H239L226 172H155L142 211ZM168 132H213L191 66ZM314 1H394C547 1 547 211 394 211H314ZM368 48V164H390C472 164 472 48 390 48Z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#content">К содержанию</a>
+<header><div class="wrap bar">
+  <a class="brand" href="/" aria-label="Александр Долгополов — Главная"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav class="desktop"><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/">План статей</a><a href="/#contact">Контакты</a></nav>
+  <div class="tools">
+    <a class="git" href="https://github.com/AleksDolgop" aria-label="GitHub · AleksDolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <div class="languages"><span aria-current="page">RU</span><a hreflang="en" lang="en" href="/en/">EN</a></div>
+    <details>
+      <summary aria-label="Меню"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></summary>
+      <nav><a href="/projects/">Проекты</a><a href="/about/">Опыт</a><a href="/roadmap/">План статей</a><a href="/#contact">Контакты</a></nav>
+    </details>
   </div>
-
-  <header class="hero">
-    <img class="avatar" src="/assets/logo.png" width="92" height="92" alt="aleksdolgop" fetchpriority="high">
-    <h1 data-en="Aleksandr Dolgopolov" data-ru="Александр Долгополов">Aleksandr Dolgopolov</h1>
-    <p class="tagline"
-       data-en="Backend engineer · high-load &amp; payment systems"
-       data-ru="Backend-разработчик · highload и платёжные системы">Backend engineer · high-load &amp; payment systems</p>
-    <p class="bio"
-       data-en="Seven years of backends for systems where mistakes cost money. Payment flows, crypto, high load."
-       data-ru="Семь лет пишу бэкенды для систем, где ошибка стоит денег. Платёжные контуры, крипта, высокие нагрузки.">Seven years of backends for systems where mistakes cost money. Payment flows, crypto, high load.</p>
-    <ul class="stack">
-      <li>TypeScript</li>
-      <li>Node.js</li>
-      <li>PostgreSQL</li>
-      <li>Kafka</li>
-      <li>Redis</li>
-      <li>Kubernetes</li>
-    </ul>
-  </header>
-
-  <a class="feature reveal" href="/roadmap/">
-    <span class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.5 5.5H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/></svg>
-    </span>
-    <span class="text">
-      <span class="label" data-en="What's coming" data-ru="Что будет в блоге">What's coming</span>
-      <span class="sub" data-en="The posts I'm planning" data-ru="Статьи, которые собираюсь написать">The posts I'm planning</span>
-    </span>
-    <span class="arrow" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </span>
-  </a>
-
-  <section id="links" aria-labelledby="links-h">
-    <h2 class="section-h" id="links-h" data-en="Where to find me" data-ru="Где меня найти">Where to find me</h2>
-
-    <div class="grid">
-
-      <a class="card reveal" href="https://github.com/AleksDolgop" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </span>
-        <span class="text">
-          <span class="label">GitHub</span>
-          <span class="sub" data-en="Code and open source" data-ru="Код и опенсорс">Code and open source</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-
-      <a class="card reveal" href="https://t.me/aleksdolgop_en"
-         data-href-en="https://t.me/aleksdolgop_en" data-href-ru="https://t.me/aleksdolgop_ru"
-         target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </span>
-        <span class="text">
-          <span class="label">Telegram</span>
-          <span class="sub" data-en="Channel in English" data-ru="Канал на русском">Channel in English</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-
-      <a class="card reveal" data-lang-block="en" href="https://dev.to/aleksdolgop" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><span class="tile"><span>DEV</span></span></span>
-        <span class="text">
-          <span class="label">dev.to</span>
-          <span class="sub">Articles and breakdowns</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-
-      <a class="card reveal" data-lang-block="ru" hidden href="https://habr.com/ru/users/AleksDolgop/" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true"><span class="tile"><span>H</span></span></span>
-        <span class="text">
-          <span class="label">Habr</span>
-          <span class="sub">Статьи и разборы</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-
-      <a class="card reveal" href="https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg" target="_blank" rel="noopener noreferrer">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </span>
-        <span class="text">
-          <span class="label">YouTube</span>
-          <span class="sub" data-en="Video" data-ru="Видео">Video</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-
-      <a class="card mail reveal" href="mailto:me@aleksdolgop.dev">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 7.4 5.3a2 2 0 0 0 2.2 0L20.5 7"/></svg>
-        </span>
-        <span class="text">
-          <span class="label" data-en="Email" data-ru="Почта">Email</span>
-          <span class="sub">me@aleksdolgop.dev</span>
-        </span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </a>
-
+</div></header>
+<main id="content" class="wrap">
+  
+  <section class="hero" aria-labelledby="name">
+    <p class="role" lang="en">Software Engineer <span>·</span> Backend <span>·</span> FinTech</p>
+    <h1 id="name">Александр Долгополов</h1>
+    <p class="pitch">Семь лет пишу бэкенды для систем, где ошибка стоит денег.</p>
+    <p class="bio">Проектирую платёжную инфраструктуру и распределённые системы под высокой нагрузкой. Делаю свои продукты, экспериментирую с ИИ и электроникой.</p>
+    <div class="actions">
+      <a class="button primary" href="#projects">Посмотреть проекты <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="button" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg> Связаться со мной</a>
+    </div>
+    <ul class="tech"><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>TypeScript</title><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Node.js</title><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg>Node.js</li><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>PostgreSQL</title><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>PostgreSQL</li><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Apache Kafka</title><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></svg>Kafka</li><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Redis</title><path d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"/></svg>Redis</li><li><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Docker</title><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>Docker</li></ul>
+  </section>
+  <section class="section" id="projects">
+    <div class="section-title"><h2>Избранные проекты</h2>
+      <a class="link" href="/projects/">Все проекты <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="cards"><a class="project merge" href="/projects/promise-deduplicate/">
+  <div class="project-head"><svg class="icon glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="6" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="16" cy="26" r="3"/><path d="M7 9v1c0 7 9 4 9 11v2m9-14v1c0 7-9 4-9 11"/></svg>
+ <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+  <h3>promise-deduplicate</h3>
+  <p>Объединяет одновременные вызовы с одним ключом. Операция выполняется один раз, результат получают все.</p>
+  <div class="meta">TypeScript <span>·</span> Библиотека</div>
+</a>
+<a class="project code" href="/projects/tl-type/">
+  <div class="project-head"><svg class="icon glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="m10 8-8 8 8 8M22 8l8 8-8 8M19 4l-6 24"/></svg>
+ <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+  <h3>tl-type</h3>
+  <p>Подсвечивает типы, разделы и комментарии в схемах Telegram Type Language прямо в VS Code.</p>
+  <div class="meta">VS Code <span>·</span> Расширение</div>
+</a>
+<a class="project clock" href="/projects/time-offset/">
+  <div class="project-head"><svg class="icon glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M16 8v8l5 3"/></svg>
+ <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+  <h3>time-offset</h3>
+  <p>Складывает интервалы и возвращает сумму в секундах или дату со смещением от текущего момента.</p>
+  <div class="meta">TypeScript <span>·</span> Библиотека</div>
+</a>
+</div>
+  </section>
+  <section class="section" id="experience">
+    <div class="section-title"><h2>Инженерный опыт</h2><a class="link" href="/about/">Обо мне <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <dl>
+      <div><dt>Платёжные системы</dt><dd>Настраиваю маршрутизацию и сверку платежей. Продумываю, как узнать статус операции, если ответ потерялся, и как избежать повторного списания.</dd></div>
+      <div><dt>Распределённые системы</dt><dd>Разделяю ответственность между сервисами, проектирую очереди и обработку повторных событий. Использую метрики и трассировку для поиска узких мест.</dd></div>
+      <div><dt>Техническое руководство</dt><dd>Разбираю с командой архитектурные решения, делю миграции на этапы и провожу ревью кода.</dd></div>
+    </dl>
+  </section>
+  <div class="section split">
+    <section id="writing">
+      <h2>В плане публикаций</h2>
+      <ol><li>Клиент отключился на сутки. Что ему прислать?</li><li>Идемпотентность. Чего не хватает эталону</li><li>Каналы против чатов</li></ol>
+      <a class="link" href="/roadmap/" id="plan">Весь план публикаций <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section><h2>Сейчас</h2><p>Работаю над открытой серверной реализацией MTProto. Начинаю с генерации типов по схеме Telegram.</p><p>В свободное время экспериментирую с локальными языковыми моделями и микроконтроллерами.</p></section>
+  </div>
+<section class="section split" id="contact">
+    <div id="links"><h2 id="links-h">Связаться со мной</h2><p>По вопросам сотрудничества, проектов и публикаций пишите на почту или в личный Telegram.</p></div>
+    <div class="direct">
+      <!--email_off--><a href="mailto:me@aleksdolgop.dev"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>me@aleksdolgop.dev</a><!--/email_off-->
+      <a href="https://t.me/aleksdolgop"><svg aria-hidden="true" class="brand-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Личный Telegram</a>
     </div>
   </section>
 
-  <footer>
-    <span data-en="Tomsk, Russia" data-ru="Томск, Россия">Tomsk, Russia</span>
-    <span>© 2026 · aleksdolgop.dev</span>
-  </footer>
-
 </main>
-
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"Person",
-  "name":"Aleksandr Dolgopolov",
-  "alternateName":"Александр Долгополов",
-  "url":"https://aleksdolgop.dev",
-  "image":"https://aleksdolgop.dev/assets/logo.png",
-  "email":"mailto:me@aleksdolgop.dev",
-  "jobTitle":"Backend engineer",
-  "address":{"@type":"PostalAddress","addressLocality":"Tomsk","addressCountry":"RU"},
-  "knowsAbout":["High-load systems","Payment infrastructure","TypeScript","Node.js","PostgreSQL","Kafka","Distributed systems"],
-  "sameAs":[
-    "https://github.com/AleksDolgop",
-    "https://t.me/aleksdolgop_ru",
-    "https://t.me/aleksdolgop_en",
-    "https://habr.com/ru/users/AleksDolgop/",
-    "https://dev.to/aleksdolgop",
-    "https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg"
-  ]
-}
-</script>
+<footer class="wrap">
+  <span>© 2026 AleksDolgop</span>
+  <div class="social">
+    <a href="https://github.com/AleksDolgop">GitHub</a>
+    <a href="https://t.me/aleksdolgop_ru">Telegram-канал</a>
+    <a href="https://habr.com/ru/users/AleksDolgop/">Хабр</a>
+    <a href="https://www.youtube.com/channel/UCIujm0bkw-YiXLxkH7IfFTg">YouTube</a>
+  </div>
+  <a class="link" href="#top">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
 </body>
 </html>
