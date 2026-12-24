@@ -114,6 +114,7 @@ h1 { margin: 14px 0 20px; font-size: clamp(36px,4.35vw,53px); letter-spacing: -.
 }
 .code { --ink: #ad97ff }
 .clock { --ink: #54d6bd }
+.convert { --ink: #ffb677 }
 .project-head { color: #9fb0c6; align-items: start }
 .glyph { color: var(--ink); width: 33px; height: 33px; stroke-width: 2.2 }
 .project:hover { background: #131d2b; color: var(--text); border-color: var(--ink) }
@@ -248,6 +249,9 @@ nav a[aria-current] { color: var(--blue) }
 .intro .role { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; color: var(--ink,var(--blue)) }
 .merge { --ink: var(--blue) }
 .catalog { margin-bottom: 56px }
+@media (min-width: 901px) {
+  .catalog:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
 .project :is(h2,h3) { overflow-wrap: anywhere }
 .repos a,.prose a { width: fit-content }
 .columns { display: grid; grid-template-columns: minmax(0,68ch) minmax(210px,1fr); gap: 8%; padding: 42px 0 56px; border-top: 1px solid var(--line) }
